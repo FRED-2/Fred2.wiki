@@ -51,7 +51,9 @@ Now you create a local develop branch (depending on your setup this branch has a
 
 ```
 git checkout -b develop
-You can always call git branch -va to display the status of local and remote branches. You should see an output that contains all local branches, the branches on origin and upstream:
+```
+
+You can always call ```git branch -va``` to display the status of local and remote branches. You should see an output that contains all local branches, the branches on ```origin``` and ```upstream```:
 
 * develop                         349ec48 Merge pull request #691 from cbielow/MGF_fix
   feature/my_shiny_new_feature    3c05538 [FEATURE] added option to keep, ensure or reassign UIDs during conversion
@@ -61,65 +63,78 @@ You can always call git branch -va to display the status of local and remote bra
   remotes/origin/master           b182ba5 [NOP] first commit after SVN import to git
   remotes/origin/msnovogen        93a5e4c [OPT] For faster access to specific amino acids a ResidueServer was added.
   remotes/upstream/HEAD           -> upstream/develop
-  remotes/upstream/SILACAnalyzer  3ceae38 Fixed test.
   remotes/upstream/antilope       3fe5aa3 git-svn-id: https://open-ms.svn.sourceforge.net/svnroot/open-ms/branches/antilope@12117 6adb6e08-d915-0410-941f-83917bcadc18
   remotes/upstream/develop        349ec48 Merge pull request #691 from cbielow/MGF_fix
   remotes/upstream/master         b182ba5 [NOP] first commit after SVN import to git
-  remotes/upstream/msnovogen      93a5e4c [OPT] For faster access to specific amino acids a ResidueServer was added.
-Keeping your fork in sync
-It is advisable to keep your fork (origin) in sync with the OpenMS repository (upstream) (see here).
+```
 
-Quick reference for syncing: You typically fetch changes from (upstream) and update your local develop branch. Then you push your updated develop branch to your fork (origin). Instead of fetching only upstream we assume that you might additionally track other peoples repository so we use get fetch --all --prune to update them as well. The option '--prune' tells git to automatically remove tracked branches if they got removed in the remote repository. This means you don't need to manually remove them in your local repository if they have been e.g. merged and deleted by their creator.
+# Keeping your fork in sync
+It is advisable to keep your fork (```origin```) in sync with the Fred2 repository (```upstream```) (see [here](https://help.github.com/articles/syncing-a-fork)).
 
+Quick reference for syncing: You typically fetch changes from (```upstream```) and update your local develop branch. Then you push your updated develop branch to your fork (```origin```). Instead of fetching only upstream we assume that you might additionally track other peoples repository so we use ```git fetch --all --prune``` to update them as well. The option '--prune' tells git to automatically remove tracked branches if they got removed in the remote repository. This means you don't need to manually remove them in your local repository if they have been e.g. merged and deleted by their creator.
+
+```
 git fetch --all --prune
 git checkout develop
 git merge --ff-only upstream/develop
 git push origin develop
-In your individual fork you are free to change everything you like, but please keep in mind that everything that should be (at some point) merged back into OpenMS needs to fulfil certain quality standards (TODO: add some details).
+```
+
+In your individual fork you are free to change everything you like, but please keep in mind that everything that should be (at some point) merged back into Fred2 needs to fulfil certain quality standards (TODO: add some details).
 
 To make your live easier you should follow some simple rules
 
-never commit directly to the develop or master branches as it will complicate the merge
-try to start every feature from develop (see below) and not base features on other features (unless it is not avoidable)
-name the OpenMS remote upstream and always push directly to origin (git push origin <branch-name>) instead of relying on the default mechanism of git
-when updating your fork consider using git fetch upstream followed by git merge --ff-only upstream/develop to avoid creating merge commits in develop. If you never commit to develop this should always succeed and (if a commit accidentally went to develop) warn you instead of creating a merge commit.
-Start a new feature
+- **never** commit directly to the ```develop``` or ```master``` branches as it will complicate the merge
+- try to start every feature from ```develop``` (see below) and not base features on other features (unless it is not avoidable)
+- name the Fred2 remote ```upstream``` and always push directly to ```origin``` (```git push origin <branch-name>```) instead of relying on the default mechanism of git
+- when updating your fork consider using ```git fetch upstream``` followed by ```git merge --ff-only upstream/develop``` to avoid creating merge commits in ```develop```. If you never commit to develop this should always succeed and (if a commit accidentally went to develop) warn you instead of creating a merge commit.
+
+# Start a new feature
 All features start from develop.
 
+```
 git checkout develop
 git checkout -b feature/your-cool-new-feature
-All commits related to this feature will then go into the branch feature/your-cool-new-feature.
+```
 
-Keeping your feature branch in sync with develop branch
+All commits related to this feature will then go into the branch ```feature/your-cool-new-feature```.
 
-Note: This topic is subject to ongoing discussions. While working on your feature branch it is usual that development continues and new features get integrated into the main development branch. This means your feature branch lacks behind develop. To get your feature branch up to date you can rebase your feature branch on develop using:
+# Keeping your feature branch in sync with develop branch
 
+Note: This topic is subject to ongoing discussions. While working on your feature branch it is usual that development continues and new features get integrated into the main development branch. This means your feature branch lacks behind ```develop```. To get your feature branch up to date you can rebase your feature branch on ```develop``` using:
+
+```
 git checkout feature/myfeaturebranch
 git rebase develop
+```
+
 which basically:
 
-Performs a rewind of your commits until the branching point
-Applies all commits that have been integrated into develop
-Reapplies your commits on top of them
-see graphical explanation of rebasing
+1. Performs a rewind of your commits until the branching point
+2. Applies all commits that have been integrated into ```develop```
+3. Reapplies your commits on top of them
+see graphical [graphical explanation of rebasing](http://git-scm.com/book/en/Git-Branching-Rebasing)
 
-as result, the history now looks as if your branch has just now been branched of from develop. As a nice side effect of this rebase as cleanup is that your feature branch can now be merged by fast forward (=just applying your commits directly without actual merge) into develop resulting in a linear history.
+as result, the history now looks as if your branch has just now been branched of from ```develop```. As a nice side effect of this rebase as cleanup is that your feature branch can now be merged by fast forward (=just applying your commits directly without actual merge) into ```develop``` resulting in a linear history.
 
-IMPORTANT: Do not rebase published branches (e.g. branches that are part of a pull request). If you made a pull request you should only add commits in your feature branch to fix things that came up e.g. in discussions of the pull request. After your pull request contains all fixes you are ready to merge the pull request into develop without rebasing (see e.g. rebase-vs-merge).
+**IMPORTANT**: Do not rebase published branches (e.g. branches that are part of a pull request). If you made a pull request you should only add commits in your feature branch to fix things that came up e.g. in discussions of the pull request. After your pull request contains all fixes you are ready to merge the pull request into ```develop``` **without** rebasing (see e.g. [rebase-vs-merge](http://blogs.atlassian.com/2013/10/git-team-workflows-merge-or-rebase/)).
 
-Finish a feature
-Features that should go into the main development line of OpenMS should be integrated via a pull request. This gives the development community of OpenMS to discuss the changes and suggest possible improvements.
+# Finish a feature
+Features that should go into the main development line of Fred2 should be integrated via a [pull request](https://help.github.com/articles/using-pull-requests). This gives the development community of Fred2 to discuss the changes and suggest possible improvements.
 
 Opening a pull request is quite easy and discussed in the linked article. The short version is
 
+```
 git push origin feature/your-cool-new-feature
-Followed by opening the pull request via the GitHub web site. Please note that origin is your fork and not the OpenMS repository.
+```
 
-Please open pull requests only if everything is tested and documented and all tests pass. Pull requests that do not fulfil those requirements will be rejected in favour of a maintainable and stable code base. A more detailed description of the requirements can be found here.
+Followed by opening the pull request via the GitHub web site. Please note that ```origin``` is your fork and **not** the Fred2 repository.
 
-The release cycle
+Please open pull requests only if everything is tested and documented and all tests pass. Pull requests that do not fulfil those requirements will be rejected in favour of a maintainable and stable code base. A more detailed description of the requirements can be found [here](https://github.com/FRED-2/Fred2/wiki/Pull-Request-Checklist).
+
+# The release cycle
 Starting a new release
 
-After feature freeze merge develop into master and declare the RC1. After bug fixes, several RCs and stabilization the revision of the release is tagged.
+After feature freeze merge ```develop``` into ```master``` and declare the RC1. After bug fixes, several RCs and stabilization the revision of the release is tagged.
 
-Starting a bugfix release
+# Starting a bugfix release
