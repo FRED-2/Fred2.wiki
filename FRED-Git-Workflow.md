@@ -1,12 +1,13 @@
 Before getting started, please make sure that you have a recent version of git installed (>=1.7.10) otherwise you might run into problems like e.g. github https authentication errors (see [https-cloning-errors](https://help.github.com/articles/https-cloning-errors) and a solution using [ssh](https://help.github.com/articles/which-remote-url-should-i-use)). FRED2 follows basically the git-flow workflow which is documented [here](http://nvie.com/posts/a-successful-git-branching-model/). The difference is that we do not create the merge commits locally (```git flow feature finish```) but manage these via pull requests. This document tries to give a short introduction into the basic workflow that we try to achieve. This document is subject to change, as we at some point may consider switching to a different strategy.
 
 # Creating your fork
-Every developer should start by creating its own fork on GitHub (see [here](https://help.github.com/articles/fork-a-repo)). Your forked repository is called ```origin`` while ```upstream``` refers to the Fred2 repository. In contrast to your local repository, ```origin``` and ```upstream``` are ```remote``` repositories as they are hosted on github.
+Every developer should start by creating its own fork on GitHub (see [here](https://help.github.com/articles/fork-a-repo)). Your forked repository is called ```origin``` while ```upstream``` refers to the Fred2 repository. In contrast to your local repository, ```origin``` and ```upstream``` are ```remote``` repositories as they are hosted on github.
 
 # Cloning your fork
 To obtain a local copy (your working copy) you now clone your fork with:
 
-``` git clone https://github.com/_YOURUSERNAME_/Fred2.git``
+``` git clone https://github.com/_YOURUSERNAME_/Fred2.git```
+
 This will clone your fork (```origin```) into a local copy on your pc.
 
 #Configuring communication with remote branches in your local working repository 
@@ -55,6 +56,7 @@ git checkout -b develop
 
 You can always call ```git branch -va``` to display the status of local and remote branches. You should see an output that contains all local branches, the branches on ```origin``` and ```upstream```:
 
+```
 * develop                         349ec48 Merge pull request #691 from cbielow/MGF_fix
   feature/my_shiny_new_feature    3c05538 [FEATURE] added option to keep, ensure or reassign UIDs during conversion
   remotes/origin/SILACAnalyzer    3ceae38 Fixed test.
