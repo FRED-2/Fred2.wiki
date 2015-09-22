@@ -25,7 +25,7 @@ When resolving / fixing an issue, please include a last line with the text "Fixe
   - Changes in the user documentation. This includes changes to the doxygen documentation, README files etc.
 - **COMMENT**
   - Changes in the source documentation. These changes are not visible to the users. This includes ```// TODO(${name}):``` statements.
-- API
+- **API**
   - Changes to the API. These changes classically break backward compatibility, e.g. renaming of function names, changing of function parameter order.
 - **INTERNAL**
   - Changes in the implementation. These changes do not influence the public the API, e.g. renaming of variable names, simplification of code
