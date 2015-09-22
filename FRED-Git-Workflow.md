@@ -29,10 +29,10 @@ You can verify that ```upstream``` was added correctly by calling
 
 ```
 $ git remote -v
-origin  https://github.com/_YOURUSERNAME_/OpenMS.git (fetch)
-origin  https://github.com/_YOURUSERNAME_/OpenMS.git (push)
-upstream    https://github.com/OpenMS/OpenMS.git (fetch)
-upstream    https://github.com/OpenMS/OpenMS.git (push)
+origin  https://github.com/_YOURUSERNAME_/Fred2.git (fetch)
+origin  https://github.com/_YOURUSERNAME_/Fred2.git (push)
+upstream    https://github.com/FRED-2/Fred2.git (fetch)
+upstream    https://github.com/FRED-2/Fred2.git.git (push)
 ```
 
 If everything worked as expected you should be able to fetch changes and new branches from your fork (```origin```) as well as from the central Fred2 repo ```upstream```.
