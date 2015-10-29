@@ -9,7 +9,7 @@ FRED is a framework for T-cell epitope detection, and vaccine design. It offers 
 
 The current stable version can be found in the master branch and can be directly install via pip with:
 ```
-pip install https://github.com/FRED-2/Fred2
+pip install git+https://github.com/FRED-2/Fred2
 ```
 
 You should start by reading the [Ipython tutorials](https://github.com/FRED-2/Fred2/tree/master/Fred2/tutorials) and [documentation](http://fred2.readthedocs.org/).
